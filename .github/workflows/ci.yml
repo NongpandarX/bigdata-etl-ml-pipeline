@@ -1,0 +1,20 @@
+name: CI - Data & ML Pipeline Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run unit and pipeline integration tests
+        run: python -m unittest discover -s tests -v
+      - name: Execute sample end-to-end pipeline run
+        run: python run_pipeline.py --rows 1000 --output-dir output
